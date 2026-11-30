@@ -31,6 +31,8 @@ class AskForLccInit (jmri.jmrit.automat.AbstractAutomaton) :
 
             self.waitMsec(400) # allow for about 200 events
 
+        memories.provideMemory("IMProgramStatus").setValue("")
+
         return False
         
 a = AskForLccInit()
