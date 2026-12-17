@@ -8,6 +8,7 @@
 import java
 import jmri
 
+# first, show the memories that are devoted to turnout display
 for memory in memories.getNamedBeanSet() :
     name = memory.getSystemName()
     if name.startswith("IMLABEL$") :
@@ -17,8 +18,10 @@ panelMenu = jmri.InstanceManager.getDefault(jmri.jmrit.display.EditorManager)
 layoutPanels = panelMenu.getList(jmri.jmrit.display.layoutEditor.LayoutEditor)
 colorMatch = java.awt.Color(0,0,255)
 for layoutEditor in layoutPanels :
-    #for positionable in layoutEditor.getContents() :
-    #    if positionable.getForeground() == colorMatch :
-    #        positionable.setVisible(True)
+    # second, show the blue positionable labels (text fields)
+    for positionable in layoutEditor.getContents() :
+       if positionable.getForeground() == colorMatch :
+           positionable.setHidden(False)
+    # and force a repaint to show changes
     layoutEditor.repaint()
     
